@@ -109,7 +109,11 @@ td{padding:13px 10px;border-top:1px solid var(--line)}
 
 <!-- INCENTIVE -->
 <section class="view" id="v-inc">
- <h1>מודל תגמול טכנאים</h1><p class="sub">התגמול מובנה בתוך תהליך העבודה: כל קריאה שנסגרת נכון מזכה אוטומטית. שחקו עם המודל.</p>
+ <div id="incSum"><h1>תגמול טכנאים</h1><p class="sub">סיכום כל הטכנאים לפי חודש. לחצו על שם טכנאי לפירוט המשימות שלו.</p>
+ <div class="row" style="margin-bottom:14px;gap:8px;flex-wrap:wrap" id="mSel"></div>
+ <div class="grid g4" id="incK"></div>
+ <div class="card" style="margin:16px 0"><h3>טבלת תגמול · כל הטכנאים</h3><table class="rs"><thead><tr><th>טכנאי</th><th>משימות פתוחות</th><th>משימות סגורות</th><th>פתיחות אחריות</th><th>אחריות שאושרו</th><th>תגמול</th></tr></thead><tbody id="incT"></tbody><tfoot id="incF"></tfoot></table></div>
+ <h2 style="font-size:20px;margin:26px 0 12px">מחשבון מודל התגמול</h2>
  <div class="grid g2">
   <div class="card"><h3>מחשבון תגמול חודשי</h3>
    <label>קריאות שנסגרו: <b id="o1">60</b></label><input id="i1" type="range" min="0" max="120" value="60" style="width:100%">
@@ -124,13 +128,8 @@ td{padding:13px 10px;border-top:1px solid var(--line)}
    <div class="row" style="gap:8px;flex-wrap:wrap"><span class="tag t-pri">③ מתחיל · עד ₪6K</span><span class="tag t-warn">② מקצוען · ₪6–10K</span><span class="tag t-ok">① מוביל · ₪10K+</span></div>
    <p class="sub" style="margin-top:12px">הכל ניתן להגדרה: סכומים, משקלים ויעדים לפי סוג שירות.</p></div>
  </div>
-<div class="card" style="margin-top:16px"><h3>מי מרוויח כמה · החודש</h3>
- <table class="rs"><thead><tr><th>טכנאי</th><th>קריאות</th><th>ביקור ראשון</th><th>דירוג</th><th>דיוק מלאי</th><th>רמה</th><th>תגמול</th></tr></thead><tbody>
- <tr><td><b>דוד כהן</b></td><td>68</td><td>91%</td><td>4.9</td><td>99%</td><td><span class="tag t-ok">① מוביל</span></td><td><b>₪4,980</b></td></tr>
- <tr><td><b>יוסי לוי</b></td><td>61</td><td>86%</td><td>4.8</td><td>97%</td><td><span class="tag t-warn">② מקצוען</span></td><td><b>₪4,310</b></td></tr>
- <tr><td><b>מיכל אברהם</b></td><td>57</td><td>83%</td><td>4.8</td><td>98%</td><td><span class="tag t-warn">② מקצוען</span></td><td><b>₪3,890</b></td></tr>
- <tr><td><b>עומר ביטון</b></td><td>44</td><td>72%</td><td>4.5</td><td>94%</td><td><span class="tag t-pri">③ מתחיל</span></td><td><b>₪2,960</b></td></tr></tbody></table>
- <div class="row" style="margin-top:16px;gap:16px;flex-wrap:wrap"><div class="sp" style="min-width:240px"><b>יעד צוות החודש: 250 קריאות</b><div class="bar" style="margin-top:6px"><i style="width:84%"></i></div></div><span class="tag t-ok">נותרו 40 · בונוס צוות ₪500 בהגעה ליעד</span></div></div>
+</div>
+<div id="incDet" style="display:none"></div>
 </section>
 
 <!-- INVENTORY -->
@@ -262,6 +261,24 @@ function sendF(){const used=Object.entries(fParts).filter(e=>e[1]>0);
  $("#fLog").innerHTML=[["✓","הקריאה נסגרה עם "+fPhotos.length+" תמונות כראיה"],["📦",used.length?"ירדו מהמלאי: "+used.map(e=>e[0]+" ×"+e[1]).join(", "):"לא נוצלו חלקים"],["🛡️","נפתחה דרישת זיכוי מהיצרן על החלק באחריות"],["💰","התגמול עודכן: +₪85 וגם בונוס ביקור ראשון"],["📋","דוח עבודה נשלח ללקוח"]].map(x=>`<div class="row" style="margin-bottom:12px"><div class="av" style="background:var(--pri)">${x[0]}</div><div>${x[1]}</div></div>`).join("");
  toast("העדכון נשלח ונשמר")}
 fld();
+// incentive dashboard
+const months={"דצמבר":1,"נובמבר":.93,"אוקטובר":.85};let mon="דצמבר";
+const T=[["דוד כהן","#0f766e",68,2,9,8,4980],["יוסי לוי","#b45309",61,3,7,6,4310],["מיכל אברהם","#475569",57,4,6,5,3890],["עומר ביטון","#9a3412",44,5,4,3,2960]];
+const jobsList=[["#4821","מלון הים · מייבש E4",1,"סגורה",85,"אחריות"],["#4819","מכבסת שמש · מכונת כביסה",1,"סגורה",85,""],["#4815","קפה נגה · מדיח",1,"פתוחה",0,""],["#4807","מרפאת הדר · מזגן מרכזי",1,"סגורה",110,"אחריות"],["#4799","בית חולים · מעבדה",1,"פתוחה",0,"אחריות"],["#4786","קניון · מערכת קירור",1,"סגורה",95,""]];
+function incDash(){
+ $("#incDet").style.display="none";$("#incSum").style.display="block";
+ $("#mSel").innerHTML=Object.keys(months).map(m=>`<button class="btn ${m==mon?"":"ghost"}" onclick="mon='${m}';incDash()">${m} 2026</button>`).join("");
+ const f=months[mon],R=T.map(t=>[t[0],t[1],Math.round(t[2]*f),Math.round(t[3]*(mon=="דצמבר"?1:0.4)),Math.round(t[4]*f),Math.round(t[5]*f),Math.round(t[6]*f)]);
+ const S=i=>R.reduce((a,r)=>a+r[i],0);
+ $("#incK").innerHTML=`<div class="card kpi hl"><b>₪${S(6).toLocaleString()}</b><span>סה״כ תגמול</span></div><div class="card kpi"><b>${S(2)}</b><span>משימות סגורות</span></div><div class="card kpi"><b>${S(3)}</b><span>משימות פתוחות</span></div><div class="card kpi"><b>${S(4)}/${S(5)}</b><span>אחריות: נפתחו / אושרו</span></div>`;
+ $("#incT").innerHTML=R.map((r,i)=>`<tr><td><a href="#" onclick="incTech(${i});return false" style="color:var(--pri);font-weight:800;text-decoration:underline">${r[0]} ›</a></td><td><span class="tag t-warn">${r[3]}</span></td><td><span class="tag t-ok">${r[2]}</span></td><td>${r[4]}</td><td>${r[5]}</td><td><b>₪${r[6].toLocaleString()}</b></td></tr>`).join("");
+ $("#incF").innerHTML=`<tr style="font-weight:800;background:#f1f5f4"><td style="padding:13px 10px">סה״כ</td><td style="padding:13px 10px">${S(3)}</td><td style="padding:13px 10px">${S(2)}</td><td style="padding:13px 10px">${S(4)}</td><td style="padding:13px 10px">${S(5)}</td><td style="padding:13px 10px">₪${S(6).toLocaleString()}</td></tr>`}
+function incTech(i){const t=T[i];$("#incSum").style.display="none";const d=$("#incDet");d.style.display="block";
+ d.innerHTML=`<button class="btn ghost" onclick="incDash()">‹ חזרה לכל הטכנאים</button>
+ <div class="row" style="margin:18px 0"><div class="av" style="background:${t[1]};width:56px;height:56px;font-size:22px">${t[0][0]}</div><div><h1 style="margin:0">${t[0]}</h1><p class="sub" style="margin:0">${mon} 2026 · פירוט משימות</p></div></div>
+ <div class="grid g4"><div class="card kpi hl"><b>₪${t[6].toLocaleString()}</b><span>תגמול החודש</span></div><div class="card kpi"><b>${t[2]}</b><span>משימות סגורות</span></div><div class="card kpi"><b>${t[3]}</b><span>משימות פתוחות</span></div><div class="card kpi"><b>${t[4]} / ${t[5]}</b><span>אחריות: נפתחו / אושרו</span></div></div>
+ <div class="card" style="margin-top:16px"><h3>משימות של ${t[0]}</h3><table class="rs"><thead><tr><th>קריאה</th><th>לקוח ותקלה</th><th>סטטוס</th><th>אחריות</th><th>תגמול</th></tr></thead><tbody>${jobsList.map(j=>`<tr><td><b>${j[0]}</b></td><td>${j[1]}</td><td><span class="tag ${j[3]=="סגורה"?"t-ok":"t-warn"}">${j[3]}</span></td><td>${j[5]?'<span class="tag t-pri">🛡️ אחריות</span>':"—"}</td><td><b>${j[4]?"₪"+j[4]:"—"}</b></td></tr>`).join("")}</tbody></table></div>`;scrollTo(0,0)}
+incDash();
 sch();show("dash");
 </script>
 </body>
