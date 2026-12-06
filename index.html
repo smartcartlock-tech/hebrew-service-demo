@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>שירות+ | דמו מערכת ניהול שירות וטכנאים</title>
 <style>
@@ -189,6 +189,7 @@ td{padding:13px 10px;border-top:1px solid var(--line)}
 <div class="toast" id="toast"></div>
 
 <script>
+const VER='7';fetch(location.pathname,{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/VER='(\d+)'/);if(m&&m[1]!==VER)location.replace(location.pathname+'?v='+m[1]+'&t='+Date.now())}).catch(()=>{});
 const $=s=>document.querySelector(s);
 const views=[["dash","📊","לוח בקרה"],["tech","📱","אפליקציית טכנאים"],["fld","📸","עדכון מהשטח"],["inc","🏆","מודל תגמול"],["inv","📦","מלאי מחסן"],["war","🛡️","אחריות יצרן"],["sch","🗓️","שיבוץ משימות"]];
 function show(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id=="v-"+id));
@@ -271,7 +272,7 @@ function incDash(){
  const f=months[mon],R=T.map(t=>[t[0],t[1],Math.round(t[2]*f),Math.round(t[3]*(mon=="דצמבר"?1:0.4)),Math.round(t[4]*f),Math.round(t[5]*f),Math.round(t[6]*f)]);
  const S=i=>R.reduce((a,r)=>a+r[i],0);
  $("#incK").innerHTML=`<div class="card kpi hl"><b>₪${S(6).toLocaleString()}</b><span>סה״כ תגמול</span></div><div class="card kpi"><b>${S(2)}</b><span>משימות סגורות</span></div><div class="card kpi"><b>${S(3)}</b><span>משימות פתוחות</span></div><div class="card kpi"><b>${S(4)}/${S(5)}</b><span>אחריות: נפתחו / אושרו</span></div>`;
- $("#incT").innerHTML=R.map((r,i)=>`<tr><td><a href="#" onclick="incTech(${i});return false" style="color:var(--pri);font-weight:800;text-decoration:underline">${r[0]} ›</a></td><td><span class="tag t-warn">${r[3]}</span></td><td><span class="tag t-ok">${r[2]}</span></td><td>${r[4]}</td><td>${r[5]}</td><td><b>₪${r[6].toLocaleString()}</b></td></tr>`).join("");
+ $("#incT").innerHTML=R.map((r,i)=>`<tr onclick="incTech(${i})" style="cursor:pointer"><td><button type="button" onclick="event.stopPropagation();incTech(${i})" class="btn ghost" style="padding:10px 16px;font-weight:800">${r[0]} ›</button></td><td><span class="tag t-warn">${r[3]}</span></td><td><span class="tag t-ok">${r[2]}</span></td><td>${r[4]}</td><td>${r[5]}</td><td><b>₪${r[6].toLocaleString()}</b></td></tr>`).join("");
  $("#incF").innerHTML=`<tr style="font-weight:800;background:#f1f5f4"><td style="padding:13px 10px">סה״כ</td><td style="padding:13px 10px">${S(3)}</td><td style="padding:13px 10px">${S(2)}</td><td style="padding:13px 10px">${S(4)}</td><td style="padding:13px 10px">${S(5)}</td><td style="padding:13px 10px">₪${S(6).toLocaleString()}</td></tr>`}
 function incTech(i){const t=T[i];$("#incSum").style.display="none";const d=$("#incDet");d.style.display="block";
  d.innerHTML=`<button class="btn ghost" onclick="incDash()">‹ חזרה לכל הטכנאים</button>
