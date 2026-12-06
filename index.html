@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>שירות+ | דמו מערכת ניהול שירות וטכנאים</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#0f1b3d;--mut:#6b7794;--pri:#4f46e5;--pri2:#7c3aed;--ok:#10b981;--warn:#f59e0b;--bad:#ef4444;--line:#e6e9f2;--r:18px}
+*{box-sizing:border-box;margin:0;font-family:"Heebo","Segoe UI",Arial,sans-serif}
+body{background:var(--bg);color:var(--ink);font-size:17px;line-height:1.5}
+button{cursor:pointer;border:0;font-size:inherit}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+aside{background:linear-gradient(180deg,#1e1b4b,#312e81);color:#fff;padding:22px 14px;position:sticky;top:0;height:100vh}
+.logo{font-size:24px;font-weight:800;padding:6px 12px 22px;display:flex;gap:10px;align-items:center}
+.logo i{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#a5b4fc,#c4b5fd);display:grid;place-items:center;font-style:normal;color:#1e1b4b}
+nav button{display:flex;width:100%;gap:12px;align-items:center;background:none;color:#c7d2fe;padding:13px 14px;border-radius:14px;margin-bottom:5px;font-weight:600;text-align:right}
+nav button.on,nav button:hover{background:rgba(255,255,255,.14);color:#fff}
+nav .star{margin-inline-start:auto;background:var(--warn);color:#422006;border-radius:99px;font-size:12px;padding:1px 9px;font-weight:800}
+main{padding:28px;max-width:1200px;width:100%}
+h1{font-size:28px;font-weight:800}
+.sub{color:var(--mut);margin:2px 0 22px}
+.grid{display:grid;gap:16px}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}
+.card{background:var(--card);border-radius:var(--r);padding:20px;box-shadow:0 2px 14px rgba(30,27,75,.06);border:1px solid var(--line)}
+.card h3{font-size:18px;margin-bottom:12px}
+.kpi b{display:block;font-size:34px;font-weight:800;line-height:1.1}
+.kpi span{color:var(--mut);font-size:15px}
+.kpi.hl{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border:0}.kpi.hl span{color:#e0e7ff}
+.tag{display:inline-block;padding:3px 12px;border-radius:99px;font-size:14px;font-weight:700}
+.t-ok{background:#d1fae5;color:#065f46}.t-warn{background:#fef3c7;color:#92400e}.t-bad{background:#fee2e2;color:#991b1b}.t-pri{background:#e0e7ff;color:#3730a3}
+table{width:100%;border-collapse:collapse}th{color:var(--mut);font-weight:600;font-size:14px;text-align:right;padding:8px 10px}
+td{padding:13px 10px;border-top:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:12px}.sp{flex:1}
+.bar{height:12px;background:#eef0f8;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--pri),var(--pri2))}
+.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;flex:none}
+.btn{background:var(--pri);color:#fff;padding:11px 20px;border-radius:12px;font-weight:700}
+.btn.ok{background:var(--ok)}.btn.ghost{background:#eef0ff;color:var(--pri)}
+.btn:hover{filter:brightness(1.08)}
+.view{display:none}.view.on{display:block;animation:f .25s}
+@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+/* phone */
+.phonewrap{display:flex;gap:30px;align-items:flex-start;flex-wrap:wrap;justify-content:center}
+.phone{width:340px;background:#0f172a;border-radius:44px;padding:12px;box-shadow:0 20px 50px rgba(30,27,75,.3)}
+.screen{background:var(--bg);border-radius:34px;overflow:hidden;height:660px;display:flex;flex-direction:column}
+.ph-top{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;padding:22px 18px 26px}
+.ph-body{padding:14px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:12px}
+.ph-tabs{display:flex;background:#fff;border-top:1px solid var(--line)}
+.ph-tabs button{flex:1;background:none;padding:12px 0;font-size:13px;color:var(--mut);font-weight:700}.ph-tabs button.on{color:var(--pri)}
+.ph-tabs button span{display:block;font-size:21px}
+.job{background:#fff;border-radius:16px;padding:14px;border:1px solid var(--line)}
+.ring{--p:72;width:120px;height:120px;border-radius:50%;background:conic-gradient(#fff calc(var(--p)*1%),rgba(255,255,255,.25) 0);display:grid;place-items:center;margin:auto}
+.ring div{width:96px;height:96px;border-radius:50%;background:#5b4ee8;display:grid;place-items:center;text-align:center;font-weight:800;font-size:24px;line-height:1.1}
+.ring small{display:block;font-size:12px;font-weight:500}
+.steps{display:flex;gap:6px}.steps i{flex:1;height:6px;border-radius:4px;background:#e0e3ef}.steps i.d{background:var(--ok)}
+.sched{display:grid;grid-template-columns:70px repeat(5,1fr);gap:6px;font-size:14px}
+.sched .h{color:var(--mut);font-weight:700;text-align:center}.sched .t{color:var(--mut);padding-top:10px}
+.slot{border-radius:10px;padding:8px;font-size:13px;font-weight:700;min-height:48px;cursor:pointer}
+.s1{background:#e0e7ff;color:#3730a3}.s2{background:#d1fae5;color:#065f46}.s3{background:#fef3c7;color:#92400e}.s4{background:#fce7f3;color:#9d174d}.empty{background:#f4f6fb;border:2px dashed #d5d9e8}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:14px 24px;border-radius:14px;opacity:0;transition:.3s;pointer-events:none;z-index:9}.toast.on{opacity:1}
+.tabbar{display:none}
+@media(max-width:900px){
+ .app{display:block}aside{display:none}main{padding:16px 14px 90px}
+ .g4,.g3{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}h1{font-size:23px}
+ .tabbar{display:flex;position:fixed;bottom:0;inset-inline:0;background:#1e1b4b;z-index:5;padding:6px 4px}
+ .tabbar button{flex:1;background:none;color:#c7d2fe;font-size:11px;padding:6px 0;font-weight:700}.tabbar button.on{color:#fff}.tabbar button span{display:block;font-size:20px}
+ table.rs thead{display:none}table.rs td{display:block;border:0;padding:3px 0}table.rs tr{display:block;border-top:1px solid var(--line);padding:10px 0}
+ .phone{width:100%;max-width:340px}
+}
+@media(max-width:520px){.g4,.g3{grid-template-columns:1fr 1fr}.kpi b{font-size:28px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+ <div class="logo"><i>ש</i>שירות+</div>
+ <nav id="nav"></nav>
+</aside>
+<main>
+
+<!-- DASH -->
+<section class="view on" id="v-dash">
+ <h1>בוקר טוב, דנה 👋</h1><p class="sub">יום ראשון · תמונת מצב של השירות היום</p>
+ <div class="grid g4">
+  <div class="card kpi hl"><b>₪18,420</b><span>תגמולי טכנאים החודש</span></div>
+  <div class="card kpi"><b>14</b><span>קריאות פתוחות היום</span></div>
+  <div class="card kpi"><b>96%</b><span>חלקים במעקב מלא</span></div>
+  <div class="card kpi"><b>31%</b><span>קריאות באחריות יצרן</span></div>
+ </div>
+ <div class="grid g2" style="margin-top:16px">
+  <div class="card"><h3>קריאות להיום</h3>
+   <table class="rs"><tbody id="jobsTbl"></tbody></table></div>
+  <div class="card"><h3>טבלת מצטיינים · החודש</h3><div id="lead"></div></div>
+ </div>
+</section>
+
+<!-- TECH APP -->
+<section class="view" id="v-tech">
+ <h1>אפליקציית הטכנאי</h1><p class="sub">כך הטכנאי רואה את היום שלו: משימות, חלקים בטרנק והתגמול שלו בזמן אמת. לחצו על המסך ונסו.</p>
+ <div class="phonewrap">
+  <div class="phone"><div class="screen">
+   <div class="ph-top" id="phTop"></div>
+   <div class="ph-body" id="phBody"></div>
+   <div class="ph-tabs" id="phTabs"></div>
+  </div></div>
+  <div class="card" style="max-width:420px"><h3>מה הטכנאי מקבל באפליקציה</h3>
+   <p>✔ משימות היום עם ניווט בלחיצה<br>✔ סריקת חלק מהטרנק – יורד מהמלאי אוטומטית<br>✔ בדיקת אחריות יצרן במקום, ללא טלפונים<br>✔ חתימת לקוח ודוח עבודה דיגיטלי<br>✔ <b>תגמול מצטבר בזמן אמת</b> – מוטיבציה בכל קריאה</p></div>
+ </div>
+</section>
+
+<!-- INCENTIVE -->
+<section class="view" id="v-inc">
+ <h1>מודל תגמול טכנאים</h1><p class="sub">התגמול מובנה בתוך תהליך העבודה: כל קריאה שנסגרת נכון מזכה אוטומטית. שחקו עם המודל.</p>
+ <div class="grid g2">
+  <div class="card"><h3>מחשבון תגמול חודשי</h3>
+   <label>קריאות שנסגרו: <b id="o1">60</b></label><input id="i1" type="range" min="0" max="120" value="60" style="width:100%">
+   <label>פתרון בביקור ראשון: <b id="o2">80%</b></label><input id="i2" type="range" min="0" max="100" value="80" style="width:100%">
+   <label>דירוג לקוח: <b id="o3">4.7</b></label><input id="i3" type="range" min="30" max="50" value="47" style="width:100%">
+   <label>דיוק מלאי (החזרת חלקים): <b id="o4">98%</b></label><input id="i4" type="range" min="50" max="100" value="98" style="width:100%">
+   <div class="card kpi hl" style="margin-top:14px"><span>תגמול משוער החודש</span><b id="tot">₪0</b></div>
+  </div>
+  <div class="card"><h3>רכיבי התגמול</h3><div id="parts"></div>
+   <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+   <h3>רמות</h3>
+   <div class="row" style="gap:8px;flex-wrap:wrap"><span class="tag t-pri">🥉 מתחיל · עד ₪6K</span><span class="tag t-warn">🥈 מקצוען · ₪6–10K</span><span class="tag t-ok">🥇 מוביל · ₪10K+</span></div>
+   <p class="sub" style="margin-top:12px">הכל ניתן להגדרה: סכומים, משקלים ויעדים לפי סוג שירות.</p></div>
+ </div>
+</section>
+
+<!-- INVENTORY -->
+<section class="view" id="v-inv">
+ <h1>ניהול מלאי מחסן</h1><p class="sub">כל חלק במעקב: מחסן ראשי, טרנקים של טכנאים, חלקים באחריות. נוח במיוחד בטאבלט.</p>
+ <div class="grid g3">
+  <div class="card kpi"><b>1,248</b><span>פריטים במחסן הראשי</span></div>
+  <div class="card kpi"><b>312</b><span>פריטים בטרנקים</span></div>
+  <div class="card kpi"><b style="color:var(--bad)">0</b><span>חלקים שאבדו החודש</span></div>
+ </div>
+ <div class="card" style="margin-top:16px">
+  <div class="row" style="margin-bottom:10px;flex-wrap:wrap"><h3 style="margin:0">חלקים</h3><div class="sp"></div>
+   <button class="btn ghost" data-f="all">הכל</button><button class="btn ghost" data-f="low">מלאי נמוך</button><button class="btn ghost" data-f="trunk">בטרנקים</button>
+   <button class="btn" onclick="toast('נפתח מסך סריקה: הוצאת חלק לטכנאי')">＋ הוצא לטכנאי</button></div>
+  <table class="rs"><thead><tr><th>חלק</th><th>מק״ט</th><th>מחסן</th><th>בטרנקים</th><th>מצב</th></tr></thead><tbody id="invTbl"></tbody></table>
+ </div>
+ <div class="card" style="margin-top:16px"><h3>מעקב חלק: מנוע משאבה 2.2kW</h3>
+  <div class="row" style="flex-wrap:wrap;gap:8px">
+   <span class="tag t-pri">📦 נקלט במחסן 02.12</span>→<span class="tag t-pri">🧾 הוצא לדוד כהן 04.12</span>→<span class="tag t-warn">🚚 בטרנק</span>→<span class="tag t-ok">🔧 הותקן אצל לקוח · קריאה #4821</span></div>
+  <p class="sub" style="margin:10px 0 0">לכל חלק יש היסטוריה מלאה. חלק שיצא ולא הותקן או הוחזר מתריע למנהל.</p></div>
+</section>
+
+<!-- WARRANTY -->
+<section class="view" id="v-war">
+ <h1>אחריות יצרן בתהליך העבודה</h1><p class="sub">מספר סידורי נסרק, האחריות נבדקת אוטומטית, וחלק באחריות נשלח ליצרן לזיכוי.</p>
+ <div class="grid g2">
+  <div class="card"><h3>בדיקת אחריות</h3>
+   <div class="row"><input id="sn" value="SN-88421-KL" style="flex:1;padding:13px;border-radius:12px;border:1px solid var(--line);font-size:17px" aria-label="מספר סידורי"><button class="btn" id="chk">בדוק</button></div>
+   <div id="war" style="margin-top:16px"></div></div>
+  <div class="card"><h3>התהליך</h3>
+   <div id="wflow"></div></div>
+ </div>
+</section>
+
+<!-- SCHEDULE -->
+<section class="view" id="v-sch">
+ <h1>שיבוץ משימות</h1><p class="sub">לחצו על משבצת פנויה לשיבוץ קריאה ממתינה לטכנאי.</p>
+ <div class="grid g2" style="grid-template-columns:2fr 1fr">
+  <div class="card" style="overflow:auto"><div class="sched" id="sch" style="min-width:560px"></div></div>
+  <div class="card"><h3>ממתינות לשיבוץ</h3><div id="pend"></div></div>
+ </div>
+</section>
+</main></div>
+<div class="tabbar" id="tabbar"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const views=[["dash","📊","לוח בקרה"],["tech","📱","אפליקציית טכנאים"],["inc","🏆","מודל תגמול","מרכזי"],["inv","📦","מלאי מחסן"],["war","🛡️","אחריות יצרן"],["sch","🗓️","שיבוץ משימות"]];
+function show(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id=="v-"+id));
+ document.querySelectorAll("#nav button,#tabbar button").forEach(b=>b.classList.toggle("on",b.dataset.v==id));scrollTo(0,0)}
+$("#nav").innerHTML=views.map(v=>`<button data-v="${v[0]}"><span>${v[1]}</span>${v[2]}${v[3]?`<span class="star">${v[3]}</span>`:""}</button>`).join("");
+$("#tabbar").innerHTML=views.map(v=>`<button data-v="${v[0]}"><span>${v[1]}</span>${v[2].split(" ")[0]==="אפליקציית"?"טכנאים":v[2].split(" ")[0]}</button>`).join("");
+document.querySelectorAll("#nav button,#tabbar button").forEach(b=>b.onclick=()=>show(b.dataset.v));
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),2200)}
+const techs=[["דוד כהן","#4f46e5",94,"₪4,980"],["יוסי לוי","#7c3aed",88,"₪4,310"],["מיכל אברהם","#10b981",81,"₪3,890"],["עומר ביטון","#f59e0b",70,"₪2,960"]];
+$("#lead").innerHTML=techs.map((t,i)=>`<div class="row" style="margin-bottom:14px"><div class="av" style="background:${t[1]}">${t[0][0]}</div><div class="sp"><b>${["🥇","🥈","🥉",""][i]} ${t[0]}</b><div class="bar"><i style="width:${t[2]}%"></i></div></div><b>${t[3]}</b></div>`).join("");
+const jobs=[["09:00","מכבסת שמש · מכונת כביסה תעשייתית","דוד כהן","בדרך","t-pri",""],["10:30","מלון הים · מייבש תקלה E4","יוסי לוי","באחריות","t-ok","🛡️"],["12:00","קפה נגה · מדיח כלים","מיכל אברהם","ממתין לחלק","t-warn",""],["14:00","מרפאת הדר · מזגן מרכזי","עומר ביטון","מתוזמן","t-pri",""]];
+$("#jobsTbl").innerHTML=jobs.map(j=>`<tr><td><b>${j[0]}</b></td><td>${j[1]} ${j[5]}<br><span class="sub" style="margin:0">${j[2]}</span></td><td><span class="tag ${j[4]}">${j[3]}</span></td></tr>`).join("");
+// phone
+let ptab="jobs",done=0,parts=["מנוע משאבה","רצועה B42"],used=[];
+function phone(){
+ const earn=1240+done*85;
+ $("#phTop").innerHTML=ptab=="earn"?`<div style="font-size:15px;opacity:.9">התגמול שלי החודש</div><div class="ring" style="--p:${Math.min(100,earn/60)}"><div>₪${earn.toLocaleString()}<small>מתוך ₪6,000 יעד</small></div></div>`:`<div style="font-size:15px;opacity:.9">שלום דוד 👋</div><div style="font-size:24px;font-weight:800">${ptab=="jobs"?"המשימות שלי":"הטרנק שלי"}</div><div style="margin-top:8px">💰 היום הרווחת <b>₪${done*85}</b></div>`;
+ let b="";
+ if(ptab=="jobs"){b=jobs.slice(0,3).map((j,i)=>`<div class="job"><div class="row"><b>${j[0]}</b><span class="tag ${i<done?"t-ok":j[4]}">${i<done?"הושלם ✓":j[3]}</span></div><div style="margin:6px 0">${j[1]}</div><div class="steps"><i class="${i<done||i==done?"d":""}"></i><i class="${i<done?"d":""}"></i><i class="${i<done?"d":""}"></i></div>
+ <div class="row" style="margin-top:10px"><span class="tag t-warn">+₪85</span><div class="sp"></div>${i==done?`<button class="btn ok" onclick="finish()">סיים קריאה</button>`:""}${i==done&&j[5]?`<span class="tag t-ok">🛡️ אחריות</span>`:""}</div></div>`).join("")}
+ if(ptab=="earn"){b=`<div class="job"><b>פירוט תגמול</b><div class="row" style="margin-top:8px"><span>קריאות (${42+done})</span><div class="sp"></div><b>₪${(42+done)*20}</b></div><div class="row"><span>פתרון בביקור ראשון</span><div class="sp"></div><b>₪${180+done*10}</b></div><div class="row"><span>דירוג לקוח 4.9</span><div class="sp"></div><b>₪150</b></div><div class="row"><span>דיוק מלאי</span><div class="sp"></div><b>₪70</b></div></div><div class="job" style="background:#ecfdf5"><b>🥈 רמת מקצוען</b><br>עוד ₪${6000-earn} ל-🥇 מוביל</div>`}
+ if(ptab=="stock"){b=`<div class="job"><b>חלקים בטרנק</b></div>`+parts.map(p=>`<div class="job row"><span>📦 ${p}</span><div class="sp"></div>${used.includes(p)?`<span class="tag t-ok">הותקן</span>`:`<button class="btn ghost" onclick="useP('${p}')">סרוק והתקן</button>`}</div>`).join("")+`<div class="job" style="background:#fffbeb">סריקה מורידה מהמלאי אוטומטית ומעדכנת את המנהל.</div>`}
+ $("#phBody").innerHTML=b;
+ $("#phTabs").innerHTML=[["jobs","🗂️","משימות"],["stock","📦","טרנק"],["earn","💰","תגמול"]].map(t=>`<button class="${t[0]==ptab?"on":""}" onclick="ptab='${t[0]}';phone()"><span>${t[1]}</span>${t[2]}</button>`).join("");
+}
+function finish(){if(done<3){done++;toast("הקריאה נסגרה · +₪85 לתגמול 🎉")}phone()}
+function useP(p){used.push(p);toast("החלק הותקן וירד מהמלאי");phone()}
+phone();
+// incentive
+function calc(){const c=+$("#i1").value,f=+$("#i2").value,r=+$("#i3").value/10,a=+$("#i4").value;
+ $("#o1").textContent=c;$("#o2").textContent=f+"%";$("#o3").textContent=r.toFixed(1);$("#o4").textContent=a+"%";
+ const P=[["קריאות שנסגרו",c*85,"#4f46e5"],["בונוס פתרון בביקור ראשון",Math.round(f*c*0.9),"#7c3aed"],["בונוס שביעות רצון",Math.round(Math.max(0,r-4)*1500),"#10b981"],["בונוס דיוק מלאי",Math.round(Math.max(0,a-90)*60),"#f59e0b"]];
+ const t=P.reduce((s,x)=>s+x[1],0);$("#tot").textContent="₪"+t.toLocaleString();
+ $("#parts").innerHTML=P.map(p=>`<div style="margin-bottom:14px"><div class="row"><span>${p[0]}</span><div class="sp"></div><b>₪${p[1].toLocaleString()}</b></div><div class="bar"><i style="width:${t?p[1]/t*100:0}%;background:${p[2]}"></i></div></div>`).join("")}
+document.querySelectorAll("#v-inc input").forEach(i=>i.oninput=calc);calc();
+// inventory
+const inv=[["מנוע משאבה 2.2kW","MT-2201",14,3,"ok"],["רצועה B42","BL-0042",6,5,"low"],["חיישן טמפרטורה","SN-1177",42,9,"ok"],["לוח בקרה E4","CB-0904",3,2,"low"],["שסתום מים כפול","VL-3310",58,12,"ok"],["מסנן אוויר תעשייתי","FL-5521",31,7,"ok"]];
+function renderInv(f){$("#invTbl").innerHTML=inv.filter(x=>f=="low"?x[4]=="low":f=="trunk"?x[3]>5:true).map(x=>`<tr><td><b>${x[0]}</b></td><td>${x[1]}</td><td>${x[2]}</td><td>${x[3]}</td><td><span class="tag ${x[4]=="low"?"t-warn":"t-ok"}">${x[4]=="low"?"מלאי נמוך · הזמן":"תקין"}</span></td></tr>`).join("")}
+renderInv("all");document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>renderInv(b.dataset.f));
+// warranty
+$("#chk").onclick=()=>{$("#war").innerHTML=`<div class="card" style="background:#ecfdf5;border-color:#a7f3d0"><span class="tag t-ok">🛡️ באחריות יצרן</span><p style="margin-top:10px"><b>מכונת כביסה תעשייתית X500</b><br>נרכשה 14.03.2026 · תוקף עד 14.03.2028<br>חלק פגום: מנוע משאבה · <b>מכוסה</b></p><button class="btn ok" style="margin-top:10px" onclick="toast('נפתחה דרישת זיכוי מהיצרן')">פתח דרישת זיכוי מהיצרן</button></div>`};$("#chk").click();
+$("#wflow").innerHTML=["הטכנאי סורק מספר סידורי","המערכת בודקת אחריות אוטומטית","החלק מסומן 'באחריות' וניתן ללקוח ללא חיוב","החלק הפגום נאסף ומתועד במחסן","נפתחת דרישת זיכוי ליצרן ומתבצע מעקב"].map((s,i)=>`<div class="row" style="margin-bottom:14px"><div class="av" style="background:var(--pri)">${i+1}</div><div>${s}</div></div>`).join("");
+// schedule
+const days=["ראשון","שני","שלישי","רביעי","חמישי"],hrs=["09:00","11:00","13:00","15:00"];
+let grid={"0-0":["s1","דוד · מכבסת שמש"],"1-0":["s2","יוסי · מלון הים"],"2-1":["s3","מיכל · קפה נגה"],"3-1":["s4","עומר · מרפאת הדר"],"0-2":["s2","יוסי · מסעדת הנמל"]};
+let pend=["בית חולים · מעבדה","מלון הנוף · מכבסה","קניון · מערכת קירור"],sel=null;
+function sch(){let h='<div></div>'+days.map(d=>`<div class="h">${d}</div>`).join("");
+ hrs.forEach((t,r)=>{h+=`<div class="t">${t}</div>`;days.forEach((d,c)=>{const g=grid[c+"-"+r];h+=g?`<div class="slot ${g[0]}">${g[1]}</div>`:`<div class="slot empty" tabindex="0" onclick="place(${c},${r})"></div>`})});
+ $("#sch").innerHTML=h;$("#pend").innerHTML=pend.length?pend.map((p,i)=>`<div class="job" style="margin-bottom:10px;${sel==i?"border:2px solid var(--pri)":""}"><b>${p}</b><br><button class="btn ghost" style="margin-top:8px" onclick="sel=${i};sch();toast('בחרו משבצת פנויה בלוח')">שבץ</button></div>`).join(""):`<p class="sub">הכל שובץ ✓</p>`}
+function place(c,r){if(sel===null){toast("בחרו קודם קריאה מהרשימה");return}grid[c+"-"+r]=["s1","דוד · "+pend[sel]];pend.splice(sel,1);sel=null;toast("השיבוץ נשמר והטכנאי עודכן באפליקציה");sch()}
+sch();show("dash");
+</script>
+</body>
+</html>
