@@ -8,7 +8,7 @@
 :root{--bg:#f6f5f2;--card:#fff;--ink:#1c2430;--mut:#5f6b7a;--pri:#0f766e;--pri2:#0f766e;--ok:#10b981;--warn:#f59e0b;--bad:#ef4444;--line:#e4e2dc;--r:12px}
 *{box-sizing:border-box;margin:0;font-family:"Heebo","Segoe UI",Arial,sans-serif}
 body{background:var(--bg);color:var(--ink);font-size:17px;line-height:1.5}
-button{cursor:pointer;border:0;font-size:inherit}
+input[type=range]{accent-color:#0f766e;margin:6px 0 14px}button{cursor:pointer;border:0;font-size:inherit}
 :focus-visible{outline:3px solid var(--pri);outline-offset:2px}
 .app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
 aside{background:#17212b;color:#fff;padding:22px 14px;position:sticky;top:0;height:100vh}
@@ -124,6 +124,13 @@ td{padding:13px 10px;border-top:1px solid var(--line)}
    <div class="row" style="gap:8px;flex-wrap:wrap"><span class="tag t-pri">③ מתחיל · עד ₪6K</span><span class="tag t-warn">② מקצוען · ₪6–10K</span><span class="tag t-ok">① מוביל · ₪10K+</span></div>
    <p class="sub" style="margin-top:12px">הכל ניתן להגדרה: סכומים, משקלים ויעדים לפי סוג שירות.</p></div>
  </div>
+<div class="card" style="margin-top:16px"><h3>מי מרוויח כמה · החודש</h3>
+ <table class="rs"><thead><tr><th>טכנאי</th><th>קריאות</th><th>ביקור ראשון</th><th>דירוג</th><th>דיוק מלאי</th><th>רמה</th><th>תגמול</th></tr></thead><tbody>
+ <tr><td><b>דוד כהן</b></td><td>68</td><td>91%</td><td>4.9</td><td>99%</td><td><span class="tag t-ok">① מוביל</span></td><td><b>₪4,980</b></td></tr>
+ <tr><td><b>יוסי לוי</b></td><td>61</td><td>86%</td><td>4.8</td><td>97%</td><td><span class="tag t-warn">② מקצוען</span></td><td><b>₪4,310</b></td></tr>
+ <tr><td><b>מיכל אברהם</b></td><td>57</td><td>83%</td><td>4.8</td><td>98%</td><td><span class="tag t-warn">② מקצוען</span></td><td><b>₪3,890</b></td></tr>
+ <tr><td><b>עומר ביטון</b></td><td>44</td><td>72%</td><td>4.5</td><td>94%</td><td><span class="tag t-pri">③ מתחיל</span></td><td><b>₪2,960</b></td></tr></tbody></table>
+ <div class="row" style="margin-top:16px;gap:16px;flex-wrap:wrap"><div class="sp" style="min-width:240px"><b>יעד צוות החודש: 250 קריאות</b><div class="bar" style="margin-top:6px"><i style="width:84%"></i></div></div><span class="tag t-ok">נותרו 40 · בונוס צוות ₪500 בהגעה ליעד</span></div></div>
 </section>
 
 <!-- INVENTORY -->
